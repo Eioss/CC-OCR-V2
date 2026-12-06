@@ -205,6 +205,12 @@ except ImportError as e:
     print(f"Warning: Cannot import TEDS dependencies: {e}")
     TEDS = None
 
+try:
+    # The same TEDS scores from a compiled kernel; the class above is used when lynxteds is not installed.
+    from lynxteds import TEDS  # noqa: F811
+except ImportError:
+    pass
+
 
 # 移除指定的LaTeX命令
 patterns = [
